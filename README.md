@@ -62,3 +62,9 @@ python /path/to/Charge_density1D/code/charge_density1D_V11.py
 後續已確認 OpenMM 電荷以 e 為單位，密度輸出為 e/nm³；V11 的終端訊息與兩個 Y 軸標籤已統一修正。這次只更新單位文字，保留數值、取樣區間與輸出格式，沒有重跑軌跡或重畫既有 PNG。
 
 Git 歷史、遠端與既有未提交變更保留；沒有還原已移除檔案，也沒有 commit 或 push。詳見 [整理報告](report/organization.md) 與 [檔案對照](report/file_map.tsv)。
+
+## 5V、6V 續跑與取樣背景
+
+依研究者確認，5V、6V 都曾中斷，之後擷取約 50 ns 的構型再續跑 50 ns，完成總計約 100 ns，並顯示 `Simulation completed successfully!`。分析讀取續跑段時，其局部時間需與整段模擬時間區分。現有影格索引／Iteration 1000 起的取樣策略保留；依目前輸出間隔約對應續跑後 10 ns，也就是整段模擬約 60 ns 之後，不以局部 DCD／log 終點差異判定整段模擬未完成。
+
+作品集電荷密度維持目前 1–4V 疊圖；5V、6V 既有表格與圖片保留，不安排補跑或擴充。現有 PNG 的單位更新另行處理。
